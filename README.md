@@ -10,7 +10,7 @@ My personal portfolio site, built with Flask and deployed to **Microsoft Azure A
 
 **Live site:** _coming soon (`https://<app-name>.azurewebsites.net`)_
 
-<!-- Add screenshots here: docs/screenshots/home.png, docs/screenshots/actions.png -->
+![Portfolio home page](docs/screenshots/1b.png)
 
 ## How it works
 
