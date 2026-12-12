@@ -1,4 +1,7 @@
 .worktrees/
+# local factory and planning notes, not part of the published project
+AGENTS.md
+docs/superpowers/
 venv/
 .venv/
 __pycache__/
