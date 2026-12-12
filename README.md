@@ -8,7 +8,7 @@
 
 My personal portfolio site, built with Flask and deployed to **Microsoft Azure App Service** by a **GitHub Actions** pipeline. Every push to `main` is tested and then deployed automatically, with no manual upload step.
 
-**Live site:** _coming soon (`https://<app-name>.azurewebsites.net`)_
+**Live site:** https://aliportfolio22-fdfnfgg0c8endxaw.indiasouthcentral-01.azurewebsites.net
 
 ![Portfolio home page](docs/screenshots/1b.png)
 
