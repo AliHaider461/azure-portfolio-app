@@ -3,13 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}{{ profile.name }}{% endblock %}</title>
+  <meta name="description" content="{{ profile.name }}, {{ profile.role }}. {{ profile.tagline }}">
+  <title>{% block title %}{{ profile.name }} | {{ profile.role }}{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <nav class="container" aria-label="Main">
+    <nav class="container nav" aria-label="Main">
       <a class="brand" href="{{ url_for('index') }}">{{ profile.name }}</a>
       <ul>
         <li><a href="{{ url_for('index') }}" {% if request.endpoint == 'index' %}aria-current="page"{% endif %}>Home</a></li>
@@ -22,7 +26,7 @@
     {% block content %}{% endblock %}
   </main>
   <footer class="container site-footer">
-    <p>Deployed to Azure App Service with GitHub Actions.</p>
+    <p>&copy; {{ profile.name }} · Deployed to Azure App Service with GitHub Actions.</p>
   </footer>
 </body>
 </html>
