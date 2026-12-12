@@ -45,5 +45,11 @@ def test_contact_has_no_placeholders(client):
     assert "example.com" not in page(client, "/contact")
 
 
+def test_unknown_page_shows_friendly_404(client):
+    response = client.get("/no-such-page")
+    assert response.status_code == 404
+    assert "home page" in response.get_data(as_text=True)
+
+
 def test_health_reports_ok(client):
     assert client.get("/health").get_json() == {"status": "ok"}
