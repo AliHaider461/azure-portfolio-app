@@ -2,16 +2,8 @@
 {% block title %}Projects | {{ profile.name }}{% endblock %}
 {% block content %}
 <h1>Projects</h1>
+<p class="lead">Automation and AI systems I have built or am building.</p>
 <div class="cards">
-  {% for project in profile.projects %}
-  <article class="card">
-    <h2>{{ project.name }}</h2>
-    <p>{{ project.description }}</p>
-    <ul class="tags">
-      {% for t in project.tech %}<li>{{ t }}</li>{% endfor %}
-    </ul>
-    {% if project.link %}<a href="{{ project.link }}">View on GitHub</a>{% endif %}
-  </article>
-  {% endfor %}
+  {% for project in profile.projects %}{% include "_project_card.html" %}{% endfor %}
 </div>
 {% endblock %}

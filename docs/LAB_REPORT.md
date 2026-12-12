@@ -1,6 +1,6 @@
 # Automated Deployment of a Web Application on Microsoft Azure App Service Using a GitHub Actions CI/CD Pipeline
 
-**Student:** Your Name · **Roll no.:** ______ · **Course:** ______ · **Date:** ______
+**Student:** Muhammad Ali Haider · **Roll no.:** ______ · **Course:** ______ · **Date:** ______
 
 This lab builds a Flask portfolio website, stores it in a GitHub repository, and deploys it to Azure App Service automatically every time code is pushed. Every name used below (file names, the `AZURE_CREDENTIALS` secret, the startup command, the workflow file) is the same one used in the project code, so the report and the code match.
 
@@ -36,6 +36,7 @@ azure-portfolio-app/
 │   └── profile.py                  # ALL site content (name, bio, skills, projects, links)
 ├── templates/                      # Jinja2 HTML templates
 │   ├── base.html                   # shared layout: header, navigation, footer
+│   ├── _project_card.html          # one project card, reused on two pages
 │   ├── index.html                  # home page
 │   ├── projects.html               # projects page
 │   └── contact.html                # contact page
@@ -103,40 +104,94 @@ gunicorn==27.0.1
 ```
 Azure reads this file during deployment and installs exactly these versions. **gunicorn** is the production web server Azure uses on Linux; Flask's built-in server is only for development.
 
-**`data/profile.py`** (abridged; edit the values to personalise the site)
+**`data/profile.py`** (all site content; edit the values to personalise the site)
 ```python
+# All site content lives here: edit this file to personalise the portfolio (and for the Task 8 change).
+# An empty string for email, linkedin or a project link hides that item on the site.
 PROFILE = {
-    "name": "Your Name",
-    "title": "Computer Science Student",
-    "tagline": "I build web apps and deploy them to the cloud.",
-    "bio": "Short paragraph about you ...",
-    "skills": ["Python", "Flask", "HTML & CSS", "Git & GitHub", "Microsoft Azure", "GitHub Actions"],
-    "projects": [ {"name": "...", "description": "...", "tech": [...], "link": "..."} ],
-    "email": "you@example.com",
-    "github": "https://github.com/your-username",
-    "linkedin": "https://www.linkedin.com/in/your-username",
+    "name": "Muhammad Ali Haider",
+    "role": "AI Automation Developer",
+    "tagline": "I build AI agents and automated workflows that take repetitive work off people's plates.",
+    "bio": (
+        "I design automations that connect tools, sort information and act on it: lead handling, "
+        "outreach and content pipelines built with n8n, AI models and agentic systems. "
+        "This site is deployed to Azure App Service by a GitHub Actions pipeline."
+    ),
+    "skill_groups": [
+        {"title": "Automation & AI", "items": ["AI automation", "Workflow automation", "Agentic AI", "n8n"]},
+        {"title": "Tools", "items": ["Docker basics", "Flutter basics"]},
+    ],
+    "projects": [
+        {
+            "name": "Hybrid Factory",
+            "status": "Live",
+            "problem": "Running many AI coding tasks by hand is slow and hard to keep track of.",
+            "built": "An AI build system that routes coding tasks between Claude Code and an agent harness, "
+                     "with parallel work lanes, review gates and a run ledger.",
+            "tech": ["Agentic AI", "Claude Code", "Python", "GitHub"],
+            "link": "https://github.com/AliHaider461/hybrid-factory",
+            "featured": True,
+        },
+        {
+            "name": "Inbound Lead Classifier",
+            "status": "Live",
+            "problem": "Incoming leads arrive mixed together, and the good ones wait too long for a reply.",
+            "built": "An n8n workflow that uses AI to sort incoming leads by intent and route each one "
+                     "to the right follow-up.",
+            "tech": ["n8n", "AI classification", "Webhooks"],
+            "link": "",
+            "featured": True,
+        },
+        {
+            "name": "Coldly",
+            "status": "In development",
+            "problem": "Cold outreach done by hand is repetitive and hard to personalise at scale.",
+            "built": "A cold outreach system that automates finding, writing to and following up with prospects.",
+            "tech": ["Workflow automation", "AI writing"],
+            "link": "",
+            "featured": False,
+        },
+        {
+            "name": "LinkedIn Autoposter",
+            "status": "Live",
+            "problem": "Posting on LinkedIn consistently takes time every week.",
+            "built": "Drafts LinkedIn posts with AI in my voice and publishes only after I approve them.",
+            "tech": ["AI writing", "Automation", "LinkedIn"],
+            "link": "",
+            "featured": False,
+        },
+    ],
+    "email": "",
+    "github": "https://github.com/AliHaider461",
+    "linkedin": "",
 }
 ```
+- Each project has a `status` (*Live* or *In development*), a `problem` and what was `built`, so every card reads problem → solution.
+- An empty string for `email`, `linkedin` or a project `link` hides that item instead of showing a broken link.
 
-**`templates/base.html`** (shared layout every page extends)
+**`templates/base.html`** (shared layout every page extends: fonts, skip link, navigation, footer)
 ```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}{{ profile.name }}{% endblock %}</title>
+  <meta name="description" content="{{ profile.name }}, {{ profile.role }}. {{ profile.tagline }}">
+  <title>{% block title %}{{ profile.name }} | {{ profile.role }}{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <nav class="container" aria-label="Main">
+    <nav class="container nav" aria-label="Main">
       <a class="brand" href="{{ url_for('index') }}">{{ profile.name }}</a>
       <ul>
-        <li><a href="{{ url_for('index') }}">Home</a></li>
-        <li><a href="{{ url_for('projects') }}">Projects</a></li>
-        <li><a href="{{ url_for('contact') }}">Contact</a></li>
+        <li><a href="{{ url_for('index') }}" {% if request.endpoint == 'index' %}aria-current="page"{% endif %}>Home</a></li>
+        <li><a href="{{ url_for('projects') }}" {% if request.endpoint == 'projects' %}aria-current="page"{% endif %}>Projects</a></li>
+        <li><a href="{{ url_for('contact') }}" {% if request.endpoint == 'contact' %}aria-current="page"{% endif %}>Contact</a></li>
       </ul>
     </nav>
   </header>
@@ -144,38 +199,81 @@ PROFILE = {
     {% block content %}{% endblock %}
   </main>
   <footer class="container site-footer">
-    <p>Deployed to Azure App Service with GitHub Actions.</p>
+    <p>&copy; {{ profile.name }} · Deployed to Azure App Service with GitHub Actions.</p>
   </footer>
 </body>
 </html>
 ```
-(The project file also marks the current page with `aria-current`.)
 
-**`templates/index.html`**
+**`templates/index.html`** (home: hero, about, grouped skills, featured projects)
 ```html
 {% extends "base.html" %}
 {% block content %}
 <section class="hero">
-  <p class="eyebrow">{{ profile.title }}</p>
+  <p class="eyebrow">{{ profile.role }}</p>
   <h1>Hi, I'm {{ profile.name }}.</h1>
   <p class="lead">{{ profile.tagline }}</p>
-  <a class="button" href="{{ url_for('projects') }}">See my projects</a>
+  <div class="actions">
+    <a class="button button-primary" href="{{ url_for('projects') }}">See my projects</a>
+    <a class="button button-secondary" href="{{ url_for('contact') }}">Contact</a>
+  </div>
 </section>
 
-<section>
-  <h2>About me</h2>
-  <p>{{ profile.bio }}</p>
+<section aria-labelledby="about">
+  <h2 id="about">About me</h2>
+  <p class="prose">{{ profile.bio }}</p>
 </section>
 
-<section>
-  <h2>Skills</h2>
-  <ul class="tags">
-    {% for skill in profile.skills %}<li>{{ skill }}</li>{% endfor %}
-  </ul>
+<section aria-labelledby="skills">
+  <h2 id="skills">Skills</h2>
+  <div class="skill-groups">
+    {% for group in profile.skill_groups %}
+    <div>
+      <h3>{{ group.title }}</h3>
+      <ul class="chips">
+        {% for skill in group["items"] %}<li>{{ skill }}</li>{% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section aria-labelledby="featured">
+  <div class="section-head">
+    <h2 id="featured">Featured projects</h2>
+    <a href="{{ url_for('projects') }}">All projects</a>
+  </div>
+  <div class="cards">
+    {% for project in profile.projects if project.featured %}{% include "_project_card.html" %}{% endfor %}
+  </div>
 </section>
 {% endblock %}
 ```
-`projects.html` and `contact.html` follow the same pattern (loop over `profile.projects`; list `profile.email`, `profile.github`, `profile.linkedin`). Full files are in the repository.
+
+**`templates/_project_card.html`** (one project card, reused by the home and projects pages)
+```html
+<article class="card">
+  <div class="card-head">
+    <h3>{{ project.name }}</h3>
+    <span class="badge {{ 'badge-dev' if project.status == 'In development' else 'badge-live' }}">{{ project.status }}</span>
+  </div>
+  <dl class="card-body">
+    <dt>Problem</dt>
+    <dd>{{ project.problem }}</dd>
+    <dt>What I built</dt>
+    <dd>{{ project.built }}</dd>
+  </dl>
+  <ul class="chips" aria-label="Technologies">
+    {% for t in project.tech %}<li>{{ t }}</li>{% endfor %}
+  </ul>
+  {% if project.link %}
+  <a class="card-link" href="{{ project.link }}" rel="noopener">View on GitHub<span class="visually-hidden"> ({{ project.name }})</span>
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+  </a>
+  {% endif %}
+</article>
+```
+`projects.html` loops over every project with the same card; `contact.html` shows email, GitHub and LinkedIn rows with SVG icons, each only if set. Styling (design tokens, layout, focus rings, reduced-motion support) is in `static/css/style.css`. Full files are in the repository.
 
 **`tests/test_app.py`**
 ```python
@@ -191,13 +289,39 @@ def client():
     return app.test_client()
 
 
+def page(client, path):
+    return client.get(path).get_data(as_text=True)
+
+
 @pytest.mark.parametrize("path", ["/", "/projects", "/contact", "/health"])
 def test_pages_load(client, path):
     assert client.get(path).status_code == 200
 
 
 def test_homepage_shows_name(client):
-    assert PROFILE["name"] in client.get("/").get_data(as_text=True)
+    assert PROFILE["name"] in page(client, "/")
+
+
+def test_skills_listed(client):
+    html = page(client, "/")
+    for group in PROFILE["skill_groups"]:
+        for skill in group["items"]:
+            assert skill in html
+
+
+def test_projects_have_no_empty_links(client):
+    html = page(client, "/projects")
+    assert 'href=""' not in html
+    for project in PROFILE["projects"]:
+        assert project["name"] in html
+
+
+def test_in_development_badge(client):
+    assert "In development" in page(client, "/projects")
+
+
+def test_contact_has_no_placeholders(client):
+    assert "example.com" not in page(client, "/contact")
 
 
 def test_health_reports_ok(client):
@@ -224,7 +348,7 @@ If activation fails with *"running scripts is disabled on this system"*, run onc
 
 > **gunicorn does not run on Windows** (it needs Unix). Locally we use Flask's dev server; on Azure (Linux) gunicorn runs the same `app` object. macOS/Linux users can also try `gunicorn app:app`.
 
-**Expected result:** `pytest` prints `6 passed`. Opening http://127.0.0.1:5000 shows the portfolio home page; `/projects`, `/contact` work; http://127.0.0.1:5000/health shows `{"status":"ok"}`. Stop the server with **Ctrl + C**.
+**Expected result:** `pytest` prints `10 passed`. Opening http://127.0.0.1:5000 shows the portfolio home page; `/projects`, `/contact` work; http://127.0.0.1:5000/health shows `{"status":"ok"}`. Stop the server with **Ctrl + C**.
 
 `[SCREENSHOT 1: VS Code with the folder structure and the app running at 127.0.0.1:5000]`
 

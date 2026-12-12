@@ -1,0 +1,20 @@
+<article class="card">
+  <div class="card-head">
+    <h3>{{ project.name }}</h3>
+    <span class="badge {{ 'badge-dev' if project.status == 'In development' else 'badge-live' }}">{{ project.status }}</span>
+  </div>
+  <dl class="card-body">
+    <dt>Problem</dt>
+    <dd>{{ project.problem }}</dd>
+    <dt>What I built</dt>
+    <dd>{{ project.built }}</dd>
+  </dl>
+  <ul class="chips" aria-label="Technologies">
+    {% for t in project.tech %}<li>{{ t }}</li>{% endfor %}
+  </ul>
+  {% if project.link %}
+  <a class="card-link" href="{{ project.link }}" rel="noopener">View on GitHub<span class="visually-hidden"> ({{ project.name }})</span>
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+  </a>
+  {% endif %}
+</article>

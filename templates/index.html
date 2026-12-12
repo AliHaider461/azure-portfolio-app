@@ -1,21 +1,41 @@
 {% extends "base.html" %}
 {% block content %}
 <section class="hero">
-  <p class="eyebrow">{{ profile.title }}</p>
+  <p class="eyebrow">{{ profile.role }}</p>
   <h1>Hi, I'm {{ profile.name }}.</h1>
   <p class="lead">{{ profile.tagline }}</p>
-  <a class="button" href="{{ url_for('projects') }}">See my projects</a>
+  <div class="actions">
+    <a class="button button-primary" href="{{ url_for('projects') }}">See my projects</a>
+    <a class="button button-secondary" href="{{ url_for('contact') }}">Contact</a>
+  </div>
 </section>
 
-<section>
-  <h2>About me</h2>
-  <p>{{ profile.bio }}</p>
+<section aria-labelledby="about">
+  <h2 id="about">About me</h2>
+  <p class="prose">{{ profile.bio }}</p>
 </section>
 
-<section>
-  <h2>Skills</h2>
-  <ul class="tags">
-    {% for skill in profile.skills %}<li>{{ skill }}</li>{% endfor %}
-  </ul>
+<section aria-labelledby="skills">
+  <h2 id="skills">Skills</h2>
+  <div class="skill-groups">
+    {% for group in profile.skill_groups %}
+    <div>
+      <h3>{{ group.title }}</h3>
+      <ul class="chips">
+        {% for skill in group["items"] %}<li>{{ skill }}</li>{% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section aria-labelledby="featured">
+  <div class="section-head">
+    <h2 id="featured">Featured projects</h2>
+    <a href="{{ url_for('projects') }}">All projects</a>
+  </div>
+  <div class="cards">
+    {% for project in profile.projects if project.featured %}{% include "_project_card.html" %}{% endfor %}
+  </div>
 </section>
 {% endblock %}
