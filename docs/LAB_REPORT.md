@@ -369,7 +369,13 @@ If activation fails with *"running scripts is disabled on this system"*, run onc
 
 **Expected result:** `pytest` prints `11 passed`. Opening http://127.0.0.1:5000 shows the portfolio home page; `/projects`, `/contact` work; http://127.0.0.1:5000/health shows `{"status":"ok"}`. Stop the server with **Ctrl + C**.
 
-`[SCREENSHOT 1: VS Code with the folder structure and the app running at 127.0.0.1:5000]`
+**Screenshot 1a: project structure in VS Code, with `app.py` open**
+
+![Project structure in VS Code](screenshots/1a.png)
+
+**Screenshot 1b: the application running locally**
+
+![Portfolio home page running locally](screenshots/1b.png)
 
 ---
 
@@ -403,7 +409,9 @@ VS Code alternative: **Source Control** panel (Ctrl+Shift+G) → **Initialize Re
 
 **Expected result:** the GitHub repository page lists the structure from §1.2 (and no `venv` folder).
 
-`[SCREENSHOT 2: GitHub repository page showing the source-code structure]`
+**Screenshot 2: GitHub repository with the source-code structure**
+
+![GitHub repository page](screenshots/2.png)
 
 ---
 
@@ -687,7 +695,9 @@ Set in **Azure Portal → Web App → Settings → Configuration → General set
 
 **Expected result:** the workflow file exists at `.github/workflows/main_deploy.yml` with your Web App name.
 
-`[SCREENSHOT 6: the workflow file open in VS Code or on GitHub]`
+**Screenshot 6: the workflow file on GitHub**
+
+![main_deploy.yml on GitHub](screenshots/6.png)
 
 ---
 
@@ -854,7 +864,9 @@ on:
 ```
 Workflow: work on `dev` (`git checkout -b dev`, `git push -u origin dev`), open a **Pull Request** `dev → main`, and the PR page shows the *Test* check running. Merge only when it is green; the merge is a push to `main`, which runs `main_deploy.yml` and deploys.
 
-`[SCREENSHOT A1: pull request page with the "Test" check passing]`
+**Screenshot A1: pull request merged after the Test check passed**
+
+![Pull request with passing check](screenshots/A1.png)
 
 To enforce it: Settings → **Rules → Rulesets → New branch ruleset** → target `main` → *Require a pull request before merging* and *Require status checks to pass* (select `test`). Enable this **after** Task 8, because Task 8 pushes straight to `main`.
 
