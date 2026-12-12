@@ -2,10 +2,11 @@
 
 **Student:** Muhammad Ali Haider · **Roll no.:** 22 · **Course:** Cloud Computing · **Date:** 12/12/2026
 
-> **Submission status (12/12/2026)**
-> - **Done:** Task 1 (application), Task 2 (GitHub repository: https://github.com/AliHaider461/azure-portfolio-app), Task 5 (workflow file), and advanced challenges 8.1 (tests gate every deploy) and 8.2 (test-only workflow for `dev` and pull requests). Each workflow run so far shows the **build and test stage passing** on GitHub Actions.
-> - **Waiting on Azure access:** Tasks 3, 4 and 6–8. My account was refused both the Azure free account and Azure for Students, and pay-as-you-go is not an option for me, so I could not create the App Service. I have asked the lecturer for class subscription access.
-> - **Ready to finish:** every Azure step below is written and the pipeline is configured. The deploy job currently stops at "Log in to Azure" only because the `AZURE_CREDENTIALS` secret cannot exist without a subscription. Once access is granted, Tasks 3–8 take about 30 minutes, and the missing screenshots will be added.
+> **Submission status (12/12/2026): all tasks complete**
+> - **Live application:** https://aliportfolio22-fdfnfgg0c8endxaw.indiasouthcentral-01.azurewebsites.net
+> - **GitHub repository:** https://github.com/AliHaider461/azure-portfolio-app
+> - **Azure resources used:** Web App `aliportfolio22` (Linux, Python 3.12, Free F1) in resource group `rg_ali_portfolio`, region India South Central. My own Microsoft account was refused every Azure sign-up option (free account, Azure for Students and pay-as-you-go), so these resources are hosted in a classmate's *Azure for Students* subscription. I did the configuration, deployment and verification myself; the classmate created the service principal (guest users cannot) and sent me its credentials privately.
+> - The names in the step-by-step guide below (`rg-portfolio-lab`, `portfolio-yourname`) are examples; the screenshots show the real ones.
 
 This lab builds a Flask portfolio website, stores it in a GitHub repository, and deploys it to Azure App Service automatically every time code is pushed. Every name used below (file names, the `AZURE_CREDENTIALS` secret, the startup command, the workflow file) is the same one used in the project code, so the report and the code match.
 
@@ -470,8 +471,14 @@ On the Web App **Overview** page, note **Default domain**, e.g. `portfolio-yourn
 
 **Expected result:** an Azure default "Your web app is running and waiting for your content" page. The app exists but has no code yet. Status: **Running**.
 
-`[SCREENSHOT 3: Web App Overview (runtime Python 3.12, Linux, F1, default domain)]`
-`[SCREENSHOT 4: Configuration → General settings with the startup command]`
+**Screenshot 3: Web App overview (Running, Linux, Python 3.12, F1 plan, default domain)**
+
+![Web App overview](screenshots/3.png)
+
+*Private account details (email, subscription ID) are blacked out.*
+**Screenshot 4: Configuration, Stack settings with the startup command**
+
+![Startup command configuration](screenshots/4.png)
 
 ---
 
@@ -527,7 +534,9 @@ GitHub repository → **Settings** → **Secrets and variables** → **Actions**
 
 **Expected result:** the secret appears under *Repository secrets*; its value can never be viewed again, only replaced.
 
-`[SCREENSHOT 5: Settings → Secrets and variables → Actions showing AZURE_CREDENTIALS (value hidden)]`
+**Screenshot 5: AZURE_CREDENTIALS repository secret (value hidden)**
+
+![GitHub repository secret](screenshots/5.png)
 
 ### 4.5 Why credentials must never be committed
 - Anything pushed to GitHub is copied to every clone and fork and stays in Git history even after you delete the file.
@@ -726,7 +735,9 @@ If the run from Task 2 failed because the secret was missing: open it → **Re-r
 
 **Expected result:** both jobs green in roughly 1–3 minutes; the deploy job shows the `production` environment URL.
 
-`[SCREENSHOT 7: Actions tab, successful run with build and deploy jobs green]`
+**Screenshot 7: Actions tab with the first successful deployment (run #5, 3m 1s)**
+
+![Successful workflow runs](screenshots/7a.png)
 
 ---
 
@@ -737,7 +748,9 @@ If the run from Task 2 failed because the secret was missing: open it → **Re-r
 
 **Expected result:** your portfolio site is live on `https://<name>.azurewebsites.net`.
 
-`[SCREENSHOT 8: live application in the browser with the azurewebsites.net URL visible]`
+**Screenshot 8: the live application on Azure (azurewebsites.net URL visible)**
+
+![Live application on Azure](screenshots/8.png)
 
 ### 7.1 Check deployment logs
 - **GitHub:** Actions → run → *deploy* job → *Deploy to Azure App Service* step.
@@ -767,7 +780,9 @@ If the run from Task 2 failed because the secret was missing: open it → **Re-r
 
 **Expected result:** the new tagline appears on Azure without any manual upload.
 
-`[SCREENSHOT 9: second workflow run triggered by the new commit]`
+**Screenshot 9: a new run (#7) started automatically by the push of the homepage change**
+
+![Automatically triggered workflow run](screenshots/9.png)
 `[SCREENSHOT 10: live site showing the updated homepage]`
 
 ### Continuous vs manual deployment
