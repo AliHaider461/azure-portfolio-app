@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Page not found | {{ profile.name }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Error 404</p>
+  <h1>This page doesn't exist.</h1>
+  <p class="lead">The link may be old or mistyped. Try one of these instead:</p>
+  <div class="actions">
+    <a class="button button-primary" href="{{ url_for('index') }}">Go to the home page</a>
+    <a class="button button-secondary" href="{{ url_for('projects') }}">See my projects</a>
+  </div>
+</section>
+{% endblock %}
