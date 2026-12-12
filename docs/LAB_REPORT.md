@@ -1,6 +1,6 @@
 # Automated Deployment of a Web Application on Microsoft Azure App Service Using a GitHub Actions CI/CD Pipeline
 
-**Student:** Muhammad Ali Haider · **Roll no.:** ______ · **Course:** ______ · **Date:** ______
+**Student:** Muhammad Ali Haider · **Roll no.:** 22 · **Course:** Cloud Computing · **Date:** 12/12/2026
 
 This lab builds a Flask portfolio website, stores it in a GitHub repository, and deploys it to Azure App Service automatically every time code is pushed. Every name used below (file names, the `AZURE_CREDENTIALS` secret, the startup command, the workflow file) is the same one used in the project code, so the report and the code match.
 
