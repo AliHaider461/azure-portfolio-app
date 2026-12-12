@@ -2,6 +2,11 @@
 
 **Student:** Muhammad Ali Haider · **Roll no.:** 22 · **Course:** Cloud Computing · **Date:** 12/12/2026
 
+> **Submission status (12/12/2026)**
+> - **Done:** Task 1 (application), Task 2 (GitHub repository: https://github.com/AliHaider461/azure-portfolio-app), Task 5 (workflow file), and advanced challenges 8.1 (tests gate every deploy) and 8.2 (test-only workflow for `dev` and pull requests). Each workflow run so far shows the **build and test stage passing** on GitHub Actions.
+> - **Waiting on Azure access:** Tasks 3, 4 and 6–8. My account was refused both the Azure free account and Azure for Students, and pay-as-you-go is not an option for me, so I could not create the App Service. I have asked the lecturer for class subscription access.
+> - **Ready to finish:** every Azure step below is written and the pipeline is configured. The deploy job currently stops at "Log in to Azure" only because the `AZURE_CREDENTIALS` secret cannot exist without a subscription. Once access is granted, Tasks 3–8 take about 30 minutes, and the missing screenshots will be added.
+
 This lab builds a Flask portfolio website, stores it in a GitHub repository, and deploys it to Azure App Service automatically every time code is pushed. Every name used below (file names, the `AZURE_CREDENTIALS` secret, the startup command, the workflow file) is the same one used in the project code, so the report and the code match.
 
 ---
