@@ -124,7 +124,7 @@ Azure reads this file during deployment and installs exactly these versions. **g
 PROFILE = {
     "name": "Muhammad Ali Haider",
     "role": "AI Automation Developer",
-    "tagline": "I build AI agents and automated workflows that take repetitive work off people's plates.",
+    "tagline": "I build AI agents and automated workflows, and ship them to the cloud with CI/CD.",
     "bio": (
         "I design automations that connect tools, sort information and act on it: lead handling, "
         "outreach and content pipelines built with n8n, AI models and agentic systems. "
