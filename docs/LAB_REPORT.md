@@ -37,6 +37,7 @@ azure-portfolio-app/
 ├── templates/                      # Jinja2 HTML templates
 │   ├── base.html                   # shared layout: header, navigation, footer
 │   ├── _project_card.html          # one project card, reused on two pages
+│   ├── 404.html                    # friendly page-not-found page
 │   ├── index.html                  # home page
 │   ├── projects.html               # projects page
 │   └── contact.html                # contact page
@@ -46,7 +47,8 @@ azure-portfolio-app/
 │   └── test_app.py                 # automated tests run by the pipeline before deploying
 ├── .github/
 │   └── workflows/
-│       └── main_deploy.yml         # GitHub Actions CI/CD workflow (Task 5)
+│       ├── main_deploy.yml         # GitHub Actions CI/CD workflow (Task 5)
+│       └── ci.yml                  # test-only workflow for dev and pull requests (§8.2)
 ├── .gitignore                      # keeps venv, caches and secrets out of Git
 └── docs/LAB_REPORT.md              # this report
 ```
@@ -88,12 +90,18 @@ def health():
     return {"status": "ok"}
 
 
+@app.errorhandler(404)
+def not_found(error):
+    return render_template("404.html"), 404
+
+
 if __name__ == "__main__":
     app.run(debug=True)
 ```
 - `app = Flask(__name__)` creates the application. The file is `app.py` and the object is `app`, which is why the startup command is `gunicorn app:app` (module `app`, object `app`).
 - `@app.context_processor` makes `profile` available in every template, so content lives in one file (`data/profile.py`).
 - Each `@app.route` maps a URL to a function that renders a template.
+- `@app.errorhandler(404)` shows a friendly "page not found" page with links back, instead of a bare error.
 - `/health` returns JSON `{"status": "ok"}`: a quick way to prove the app is running on Azure.
 - `if __name__ == "__main__"` only runs for local testing (`python app.py`); Azure never uses it.
 
@@ -324,6 +332,12 @@ def test_contact_has_no_placeholders(client):
     assert "example.com" not in page(client, "/contact")
 
 
+def test_unknown_page_shows_friendly_404(client):
+    response = client.get("/no-such-page")
+    assert response.status_code == 404
+    assert "home page" in response.get_data(as_text=True)
+
+
 def test_health_reports_ok(client):
     assert client.get("/health").get_json() == {"status": "ok"}
 ```
@@ -348,7 +362,7 @@ If activation fails with *"running scripts is disabled on this system"*, run onc
 
 > **gunicorn does not run on Windows** (it needs Unix). Locally we use Flask's dev server; on Azure (Linux) gunicorn runs the same `app` object. macOS/Linux users can also try `gunicorn app:app`.
 
-**Expected result:** `pytest` prints `10 passed`. Opening http://127.0.0.1:5000 shows the portfolio home page; `/projects`, `/contact` work; http://127.0.0.1:5000/health shows `{"status":"ok"}`. Stop the server with **Ctrl + C**.
+**Expected result:** `pytest` prints `11 passed`. Opening http://127.0.0.1:5000 shows the portfolio home page; `/projects`, `/contact` work; http://127.0.0.1:5000/health shows `{"status":"ok"}`. Stop the server with **Ctrl + C**.
 
 `[SCREENSHOT 1: VS Code with the folder structure and the app running at 127.0.0.1:5000]`
 
@@ -824,16 +838,20 @@ Never include the service principal JSON or client secret in a screenshot.
 ### 8.1 Automated testing before deployment: done
 The `build` job runs `pytest -q`, and `deploy` has `needs: build`. To see it work: break a test, push, and observe the deploy job is **skipped**.
 
-### 8.2 Development and production branches
-Create `dev`: `git checkout -b dev`, `git push -u origin dev`. Work on `dev`, open a **Pull Request** `dev → main`, merge to release. Add a test-only workflow for `dev`:
+### 8.2 Development and production branches: implemented
+The repository has a second workflow, `.github/workflows/ci.yml`, that **only tests** (never deploys). It runs on pushes to `dev` and on every pull request into `main`:
 ```yaml
 on:
-  pull_request:
-    branches: [main]
   push:
     branches: [dev]
+  pull_request:
+    branches: [main]
 ```
-Protect `main`: Settings → **Branches → Add branch ruleset** → target `main` → *Require a pull request before merging* and *Require status checks to pass* (select the `build` job).
+Workflow: work on `dev` (`git checkout -b dev`, `git push -u origin dev`), open a **Pull Request** `dev → main`, and the PR page shows the *Test* check running. Merge only when it is green; the merge is a push to `main`, which runs `main_deploy.yml` and deploys.
+
+`[SCREENSHOT A1: pull request page with the "Test" check passing]`
+
+To enforce it: Settings → **Rules → Rulesets → New branch ruleset** → target `main` → *Require a pull request before merging* and *Require status checks to pass* (select `test`). Enable this **after** Task 8, because Task 8 pushes straight to `main`.
 
 ### 8.3 Separate staging and production environments
 Create a second Web App (e.g. `portfolio-yourname-staging`) and a second service principal scoped to it, stored as `AZURE_CREDENTIALS_STAGING`. Deploy `dev` to staging and `main` to production:
