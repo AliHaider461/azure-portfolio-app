@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Contact | {{ profile.name }}{% endblock %}
+{% block content %}
+<h1>Contact</h1>
+<p>The best way to reach me:</p>
+<ul class="contact">
+  <li>Email: <a href="mailto:{{ profile.email }}">{{ profile.email }}</a></li>
+  <li>GitHub: <a href="{{ profile.github }}">{{ profile.github }}</a></li>
+  <li>LinkedIn: <a href="{{ profile.linkedin }}">{{ profile.linkedin }}</a></li>
+</ul>
+{% endblock %}

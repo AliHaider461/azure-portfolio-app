@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">{{ profile.title }}</p>
+  <h1>Hi, I'm {{ profile.name }}.</h1>
+  <p class="lead">{{ profile.tagline }}</p>
+  <a class="button" href="{{ url_for('projects') }}">See my projects</a>
+</section>
+
+<section>
+  <h2>About me</h2>
+  <p>{{ profile.bio }}</p>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <ul class="tags">
+    {% for skill in profile.skills %}<li>{{ skill }}</li>{% endfor %}
+  </ul>
+</section>
+{% endblock %}
