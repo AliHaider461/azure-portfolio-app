@@ -783,7 +783,11 @@ If the run from Task 2 failed because the secret was missing: open it → **Re-r
 **Screenshot 9: a new run (#7) started automatically by the push of the homepage change**
 
 ![Automatically triggered workflow run](screenshots/9.png)
-`[SCREENSHOT 10: live site showing the updated homepage]`
+**Screenshot 10: the live site after automatic redeployment, showing the new tagline**
+
+![Updated homepage on Azure](screenshots/10.png)
+
+*Captured directly from https://aliportfolio22-fdfnfgg0c8endxaw.indiasouthcentral-01.azurewebsites.net/ after run #7 finished. The tagline changed from "…that take repetitive work off people's plates" (Screenshot 8) to "…and ship them to the cloud with CI/CD".*
 
 ### Continuous vs manual deployment
 
