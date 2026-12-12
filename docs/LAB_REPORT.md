@@ -586,7 +586,7 @@ permissions:
   contents: read
 
 env:
-  AZURE_WEBAPP_NAME: your-webapp-name   # must match the Web App name in the Azure Portal
+  AZURE_WEBAPP_NAME: aliportfolio22   # must match the Web App name in the Azure Portal
   PYTHON_VERSION: "3.12"                # must match the App Service runtime stack
 
 jobs:
